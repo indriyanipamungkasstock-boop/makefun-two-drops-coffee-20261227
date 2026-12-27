@@ -3,7 +3,8 @@
 The joke: someone "kindly" left two drops of coffee in the pot instead of
 brewing a fresh one, so the next person still has to brew an entire pot
 for everyone. The note thanks them with exaggerated politeness -- the
-classic office-kitchen passive-aggressive thank-you.
+classic office-kitchen passive-aggressive thank-you. The em dash in the
+middle is the note's sigh: polite on the surface, pointed underneath.
 
 Writes that single note to /output/entry.txt, exactly as the bounty
 requires: one line, 127 characters, no trailing extra lines.
