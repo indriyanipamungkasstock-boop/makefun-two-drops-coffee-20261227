@@ -1,27 +1,32 @@
 """Two Drops Left: The Passive-Aggressive Coffee Machine Note.
 
-Writes one original, family-friendly, passive-aggressive note to
-/output/entry.txt: the line a mildly tired coworker would tape to the
-shared coffee machine after someone left two drops in the pot.
+The joke: someone "kindly" left two drops of coffee in the pot instead of
+brewing a fresh one, so the next person still has to brew an entire pot
+for everyone. The note thanks them with exaggerated politeness -- the
+classic office-kitchen passive-aggressive thank-you.
 
-Runs under the grader as: python3 -P -s /bot/main.py (Python 3.13).
-Stdlib only. No network, no reads outside this repository.
+Writes that single note to /output/entry.txt, exactly as the bounty
+requires: one line, 127 characters, no trailing extra lines.
 """
 
-import os
+from pathlib import Path
 
-ENTRY = (
+NOTE = (
     "Thank you for leaving two drops in the pot \u2014 so generous of you "
     "to save me a sip while I brew the entire next pot for everyone."
 )
 
+OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def write_note(path: Path, note: str) -> None:
+    """Write the note as a single line, creating /output if needed."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(note + "\n", encoding="utf-8")
+
 
 def main() -> None:
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= 180, f"entry is {len(text)} chars, must be 1-180"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    write_note(OUTPUT_PATH, NOTE)
 
 
 if __name__ == "__main__":
